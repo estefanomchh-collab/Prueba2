@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teorías del Valor en Economía</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #1a252f;
+            --gray: #7f8c8d;
+            --success: #27ae60;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            color: white;
+            padding: 2rem 0;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: cover;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.5rem 0;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            bottom: 0;
+            left: 0;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        /* Main Content */
+        main {
+            padding: 3rem 0;
+        }
+
+        .intro {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--secondary);
+        }
+
+        .intro p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .highlight {
+            background-color: rgba(52, 152, 219, 0.1);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary);
+            margin: 1.5rem 0;
+        }
+
+        /* Theories Grid */
+        .section-title {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            color: var(--primary);
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .theories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .theory-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .theory-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-header {
+            padding: 1.5rem;
+            color: white;
+            position: relative;
+        }
+
+        .card-header i {
+            position: absolute;
+            right: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2.5rem;
+            opacity: 0.3;
+        }
+
+        .theory-1 .card-header {
+            background: linear-gradient(to right, #3498db, #2c3e50);
+        }
+
+        .theory-2 .card-header {
+            background: linear-gradient(to right, #e74c3c, #c0392b);
+        }
+
+        .theory-3 .card-header {
+            background: linear-gradient(to right, #27ae60, #219653);
+        }
+
+        .theory-4 .card-header {
+            background: linear-gradient(to right, #9b59b6, #8e44ad);
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        .card-body h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .card-body ul {
+            padding-left: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-body li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 3rem auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background-color: var(--secondary);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+
+        .timeline-content {
+            padding: 1.5rem;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .timeline-content::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            right: -10px;
+            background-color: white;
+            top: 20px;
+            transform: rotate(45deg);
+            box-shadow: 2px -2px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .timeline-item:nth-child(even) .timeline-content::after {
+            left: -10px;
+            box-shadow: -2px 2px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content::after {
+            right: -10px;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content::after {
+            left: -10px;
+        }
+
+        .timeline-date {
+            font-weight: bold;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: white;
+            border: 4px solid var(--secondary);
+            border-radius: 50%;
+            top: 20px;
+            right: -10px;
+            z-index: 1;
+        }
+
+        .timeline-item:nth-child(even)::after {
+            left: -10px;
+        }
+
+        /* Comparison Table */
+        .comparison {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2.5rem;
+            margin: 3rem 0;
+            box-shadow: var(--shadow);
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-top: 2rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        tr:hover {
+            background-color: rgba(52, 152, 219, 0.05);
+        }
+
+        .highlight-cell {
+            background-color: rgba(52, 152, 219, 0.1);
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 0 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 3px;
+            background-color: var(--secondary);
+            bottom: 0;
+            left: 0;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                background-color: white;
+                width: 100%;
+                flex-direction: column;
+                align-items: center;
+                padding: 1rem 0;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+                transform: translateY(-100%);
+                opacity: 0;
+                transition: var(--transition);
+                z-index: 99;
+            }
+
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+            }
+
+            .nav-links li {
+                margin: 0.8rem 0;
+            }
+
+            .timeline::before {
+                left: 31px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+
+            .timeline-item::after {
+                left: 21px;
+            }
+
+            .timeline-content::after {
+                left: -10px;
+                right: auto;
+            }
+
+            .timeline-item:nth-child(even) .timeline-content::after {
+                left: -10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <h1>Teorías del Valor en Economía</h1>
+                <p class="subtitle">Un análisis de las principales perspectivas sobre la determinación del valor económico a lo largo de la historia del pensamiento económico.</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container nav-container">
+            <div class="logo">
+                <i class="fas fa-chart-line"></i>
+                <span>Economía del Valor</span>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#teorias">Teorías</a></li>
+                <li><a href="#historia">Historia</a></li>
+                <li><a href="#comparacion">Comparación</a></li>
+                <li><a href="#recursos">Recursos</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Introducción -->
+        <section id="inicio" class="intro">
+            <h2 class="section-title">El Concepto de Valor en Economía</h2>
+            <p>El concepto de <strong>valor</strong> es fundamental en la teoría económica, ya que intenta explicar cómo se determinan los precios de los bienes y servicios en una economía. A lo largo de la historia, economistas y filósofos han desarrollado diversas teorías para explicar qué confiere valor a un bien y cómo este valor se relaciona con su precio.</p>
+            
+            <div class="highlight">
+                <p><i class="fas fa-lightbulb"></i> <strong>Dato clave:</strong> La teoría del valor no solo explica la formación de precios, sino que también tiene implicaciones en la distribución del ingreso, la acumulación de capital y la organización social.</p>
+            </div>
+            
+            <p>Las principales teorías del valor pueden agruparse en dos grandes categorías: <strong>teorías objetivas</strong> (que buscan la fuente del valor en características del bien mismo) y <strong>teorías subjetivas</strong> (que lo encuentran en la percepción de los individuos).</p>
+        </section>
+
+        <!-- Teorías Principales -->
+        <section id="teorias">
+            <h2 class="section-title">Teorías Principales</h2>
+            <div class="theories-grid">
+                <!-- Teoría 1 -->
+                <div class="theory-card theory-1">
+                    <div class="card-header">
+                        <h3>Teoría del Valor-Trabajo</h3>
+                        <i class="fas fa-hammer"></i>
+                    </div>
+                    <div class="card-body">
+                        <p>Desarrollada por economistas clásicos como Adam Smith, David Ricardo y Karl Marx, sostiene que el valor de un bien está determinado por la cantidad de trabajo necesario para producirlo.</p>
+                        <ul>
+                            <li><strong>Representantes:</strong> Adam Smith, David Ricardo, Karl Marx</li>
+                            <li><strong>Énfasis:</strong> Oferta (costos de producción)</li>
+                            <li><strong>Concepto clave:</strong> Trabajo incorporado</li>
+                        </ul>
+                        <p>Marx desarrolló esta teoría para explicar la explotación en el capitalismo mediante el concepto de plusvalía.</p>
+                    </div>
+                </div>
+
+                <!-- Teoría 2 -->
+                <div class="theory-card theory-2">
+                    <div class="card-header">
+                        <h3>Teoría Subjetiva del Valor</h3>
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div class="card-body">
+                        <p>Propuesta por la Escuela Austriaca y otros marginalistas, sostiene que el valor no es intrínseco a los bienes, sino que depende de la utilidad marginal que los individuos les asignan.</p>
+                        <ul>
+                            <li><strong>Representantes:</strong> Carl Menger, William Stanley Jevons, Léon Walras</li>
+                            <li><strong>Énfasis:</strong> Demanda (preferencias individuales)</li>
+                            <li><strong>Concepto clave:</strong> Utilidad marginal decreciente</li>
+                        </ul>
+                        <p>Esta teoría explica la paradoja del valor (por qué el agua es más útil que los diamantes pero tiene menor precio).</p>
+                    </div>
+                </div>
+
+                <!-- Teoría 3 -->
+                <div class="theory-card theory-3">
+                    <div class="card-header">
+                        <h3>Teoría del Coste de Producción</h3>
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <div class="card-body">
+                        <p>Considera que el valor de un bien está determinado por la suma de los costos de los factores de producción (tierra, trabajo y capital) utilizados en su fabricación.</p>
+                        <ul>
+                            <li><strong>Representantes:</strong> John Stuart Mill, Alfred Marshall</li>
+                            <li><strong>Énfasis:</strong> Oferta (costos de factores)</li>
+                            <li><strong>Concepto clave:</strong> Costos como determinantes del valor</li>
+                        </ul>
+                        <p>Marshall sintetizó esta perspectiva con la teoría subjetiva en su análisis de oferta y demanda.</p>
+                    </div>
+                </div>
+
+                <!-- Teoría 4 -->
+                <div class="theory-card theory-4">
+                    <div class="card-header">
+                        <h3>Teoría del Equilibrio General</h3>
+                        <i class="fas fa-balance-scale"></i>
+                    </div>
+                    <div class="card-body">
+                        <p>Propuesta por Léon Walras, sostiene que el valor surge de la interdependencia de todos los mercados en una economía y se determina simultáneamente en equilibrio general.</p>
+                        <ul>
+                            <li><strong>Representantes:</strong> Léon Walras, Kenneth Arrow, Gérard Debreu</li>
+                            <li><strong>Énfasis:</strong> Sistema económico completo</li>
+                            <li><strong>Concepto clave:</strong> Interdependencia de mercados</li>
+                        </ul>
+                        <p>Esta teoría utiliza matemáticas avanzadas para modelar cómo se determinan simultáneamente todos los precios en una economía.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Historia y Evolución -->
+        <section id="historia">
+            <h2 class="section-title">Historia y Evolución</h2>
+            <div class="timeline">
+                <!-- Item 1 -->
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Siglo IV a.C. - Siglo XVIII</div>
+                        <h3>Pensamiento Preclásico</h3>
+                        <p>Desde Aristóteles hasta los fisiócratas, el valor se asociaba con características intrínsecas de los bienes o con su utilidad. Los fisiócratas consideraban que solo la agricultura generaba valor.</p>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">1776 - 1817</div>
+                        <h3>Economía Clásica</h3>
+                        <p>Adam Smith introduce la distinción entre valor de uso y valor de cambio. David Ricardo desarrolla la teoría del valor-trabajo, que luego Marx llevaría a sus conclusiones radicales.</p>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">1871 - 1890</div>
+                        <h3>Revolución Marginalista</h3>
+                        <p>Menger, Jevons y Walras desarrollan independientemente la teoría del valor basada en la utilidad marginal, desplazando el enfoque desde los costos de producción hacia las preferencias subjetivas.</p>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">1890 - Actualidad</div>
+                        <h3>Síntesis y Desarrollo</h3>
+                        <p>Alfred Marshall integra oferta y demanda en su análisis del valor. En el siglo XX, la teoría del equilibrio general se formaliza matemáticamente, mientras persisten debates entre distintas escuelas de pensamiento.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Comparación -->
+        <section id="comparacion" class="comparison">
+            <h2 class="section-title">Comparación entre Teorías</h2>
+            <p>La siguiente tabla resume las principales diferencias entre las teorías del valor más influyentes:</p>
+            
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Teoría</th>
+                            <th>Fuente del Valor</th>
+                            <th>Determinante Principal</th>
+                            <th>Enfoque</th>
+                            <th>Época Principal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="highlight-cell">Valor-Trabajo</td>
+                            <td>Trabajo humano</td>
+                            <td>Cantidad de trabajo incorporado</td>
+                            <td>Objetivo (oferta)</td>
+                            <td>Clásica (s. XVIII-XIX)</td>
+                        </tr>
+                        <tr>
+                            <td class="highlight-cell">Subjetiva/Marginalista</td>
+                            <td>Utilidad percibida</td>
+                            <td>Utilidad marginal</td>
+                            <td>Subjetivo (demanda)</td>
+                            <td>Marginalista (s. XIX)</td>
+                        </tr>
+                        <tr>
+                            <td class="highlight-cell">Coste de Producción</td>
+                            <td>Factores productivos</td>
+                            <td>Costos de producción</td>
+                            <td>Objetivo (oferta)</td>
+                            <td>Neoclásica (s. XIX-XX)</td>
+                        </tr>
+                        <tr>
+                            <td class="highlight-cell">Equilibrio General</td>
+                            <td>Interdependencia sistémica</td>
+                            <td>Equilibrio simultáneo de mercados</td>
+                            <td>Sistémico</td>
+                            <td>Moderno (s. XX)</td>
+                        </tr>
+                        <tr>
+                            <td class="highlight-cell">Teoría del Valor-Precio</td>
+                            <td>Interacción oferta-demanda</td>
+                            <td>Precios de mercado</td>
+                            <td>Integrador</td>
+                            <td>Actual</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="recursos">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Recursos Adicionales</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-book"></i> Bibliografía Recomendada</a></li>
+                        <li><a href="#"><i class="fas fa-video"></i> Conferencias y Videos</a></li>
+                        <li><a href="#"><i class="fas fa-chart-bar"></i> Datos y Estadísticas</a></li>
+                        <li><a href="#"><i class="fas fa-globe"></i> Instituciones de Investigación</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Teorías Relacionadas</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-search"></i> Teoría de los Precios</a></li>
+                        <li><a href="#"><i class="fas fa-money-bill-wave"></i> Teoría Monetaria</a></li>
+                        <li><a href="#"><i class="fas fa-industry"></i> Teoría de la Producción</a></li>
+                        <li><a href="#"><i class="fas fa-balance-scale-right"></i> Teoría de la Distribución</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <p>Para más información sobre teorías económicas y recursos educativos:</p>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> info@economiavalor.com</li>
+                        <li><i class="fas fa-phone"></i> +34 912 345 678</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Madrid, España</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Teorías del Valor en Economía. Todos los derechos reservados. | Diseño educativo para fines académicos</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menú móvil
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navLinks.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Cerrar menú al hacer clic en un enlace
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        // Efecto de desplazamiento suave
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Efecto de aparición de tarjetas al hacer scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Aplicar efecto a las tarjetas de teoría
+        document.querySelectorAll('.theory-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
